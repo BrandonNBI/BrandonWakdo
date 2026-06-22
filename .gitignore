@@ -1,0 +1,18 @@
+# secrets (jamais commit)
+.env
+bloc5-devops/.env
+
+# node
+node_modules/
+npm-debug.log
+
+# tmp + logs
+*.log
+/tmp/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp

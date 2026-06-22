@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Borne de commande Wakdo. Composez votre menu, indiquez votre numero d'appel et passez commande sur place ou a emporter.">
+    <link rel="icon" href="data/images/images/logo.png" type="image/png">
+    <title>Wakdo — borne de commande</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section class="accueil" id="accueil">
+        <div class="accueil-carte">
+            <p class="accueil-enseigne">Wakdo</p>
+            <h1>Bienvenue, on prend votre commande</h1>
+            <p class="accueil-sous">Choisissez d'abord votre mode de dégustation.</p>
+            <div class="accueil-modes">
+                <button class="accueil-mode" onclick="demarrer('sur_place')" aria-label="Commander sur place">
+                    <span class="accueil-emoji" aria-hidden="true">🍽️</span>
+                    <span class="accueil-libelle">Sur place</span>
+                </button>
+                <button class="accueil-mode" onclick="demarrer('emporter')" aria-label="Commander a emporter">
+                    <span class="accueil-emoji" aria-hidden="true">🥡</span>
+                    <span class="accueil-libelle">À emporter</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <header class="tete" id="tete" hidden>
+        <span class="tete-enseigne">Wakdo</span>
+        <span class="tete-mode" id="teteMode"></span>
+        <button class="tete-chariot" onclick="ouvrirPlateau()">
+            Mon chariot<span class="tete-compteur" id="compteur">0</span>
+        </button>
+    </header>
+
+    <div class="zone" id="zone" hidden>
+        <aside class="colonne" id="colonne"></aside>
+        <main class="vitrine" id="vitrine">
+            <h2 class="vitrine-titre" id="vitrineTitre">Menus</h2>
+            <div class="mosaique" id="mosaique"></div>
+        </main>
+    </div>
+
+    <aside class="chariot" id="chariot" hidden>
+        <div class="chariot-tete">
+            <h2>Mon chariot</h2>
+            <button onclick="fermerPlateau()" class="chariot-croix">×</button>
+        </div>
+        <ul class="chariot-lignes" id="chariotLignes"></ul>
+        <p class="chariot-total">Total : <span id="chariotTotal">0.00</span> €</p>
+        <button class="chariot-suite" onclick="ouvrirNumero()">Passer la commande</button>
+    </aside>
+
+    <div class="voile" id="voileCompose" hidden>
+        <div class="tuile">
+            <button class="tuile-croix" onclick="fermerCompose()">×</button>
+            <h2 id="composeTitre">Composer le menu</h2>
+            <p class="tuile-aide">Un accompagnement et une boisson sont obligatoires, la sauce reste libre.</p>
+            <label class="tuile-grande">
+                <input type="checkbox" id="composeGrande">
+                Passer en grande taille (+0,50 €)
+            </label>
+            <div id="composeCorps"></div>
+            <button class="tuile-ok" onclick="validerCompose()">Ajouter au chariot</button>
+        </div>
+    </div>
+
+    <div class="voile" id="voileNumero" hidden>
+        <div class="tuile">
+            <button class="tuile-croix" onclick="fermerNumero()">×</button>
+            <h2>Votre numéro d'appel</h2>
+            <p class="tuile-aide">Inscrivez un numéro entre 1 et 999, il sera annoncé au comptoir.</p>
+            <input type="number" id="champNumero" min="1" max="999" placeholder="ex : 42">
+            <p class="souci" id="souciNumero" hidden>Le numéro doit être compris entre 1 et 999.</p>
+            <button class="tuile-ok" onclick="envoyerCommande()">Confirmer la commande</button>
+        </div>
+    </div>
+
+    <div class="voile" id="voileTicket" hidden>
+        <div class="ticket">
+            <p class="ticket-enseigne">Wakdo</p>
+            <p class="ticket-mention">Numéro de retrait</p>
+            <p class="ticket-numero" id="ticketNumero">—</p>
+            <p class="ticket-mode" id="ticketMode"></p>
+            <ul class="ticket-lignes" id="ticketLignes"></ul>
+            <p class="ticket-total" id="ticketTotal"></p>
+            <p class="ticket-attente" id="ticketAttente"></p>
+            <button class="tuile-ok" onclick="recommencer()">Lancer une nouvelle commande</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

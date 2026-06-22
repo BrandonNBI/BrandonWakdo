@@ -1,0 +1,22 @@
+{
+    "name": "wakdo-back-brandon",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "node --watch app.js",
+        "comptes": "node comptes.js",
+        "test": "node --test tests/"
+    },
+    "dependencies": {
+        "bcrypt": "^5.1.1",
+        "express": "^4.19.2",
+        "express-session": "^1.18.0",
+        "mysql2": "^3.11.0"
+    },
+    "engines": {
+        "node": ">=18"
+    }
+}

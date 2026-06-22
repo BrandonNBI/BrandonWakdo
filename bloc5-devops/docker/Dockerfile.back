@@ -1,0 +1,18 @@
+# back wakdo (bloc 2) - brandon
+# single-stage : j'ai garde simple pour ma 1ere image Node, je passerai
+# en multi-stage quand j'aurai besoin d'optimiser la taille
+
+FROM node:20-alpine
+
+# user non-root
+RUN addgroup -g 3500 barman && adduser -D -H -u 3500 -G barman barman
+
+WORKDIR /opt/back
+COPY --chown=barman:barman bloc2-backend/package.json ./
+RUN npm install --omit=dev && npm cache clean --force
+
+COPY --chown=barman:barman bloc2-backend/ ./
+
+USER barman
+EXPOSE 8000
+CMD ["node", "app.js"]

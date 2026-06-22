@@ -1,0 +1,65 @@
+services:
+  proxy:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.proxy
+    image: brandon-wakdo/proxy
+    container_name: zinc_proxy
+    ports:
+      - "80:80"
+    depends_on:
+      back:
+        condition: service_started
+    networks:
+      - zinc_net
+    restart: unless-stopped
+
+  back:
+    build:
+      context: ..
+      dockerfile: bloc5-devops/docker/Dockerfile.back
+    image: brandon-wakdo/back
+    container_name: zinc_back
+    environment:
+      DB_HOTE: bdd
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      SESSION_SECRET: ${SESSION_SECRET}
+      NODE_ENV: production
+      PORT: 8000
+    depends_on:
+      bdd:
+        condition: service_healthy
+    networks:
+      - zinc_net
+    restart: unless-stopped
+
+  bdd:
+    image: mysql:8.0
+    container_name: zinc_bdd
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+    volumes:
+      - zinc_storage:/var/lib/mysql
+      - ../bloc2-backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - zinc_net
+    restart: unless-stopped
+
+volumes:
+  zinc_storage:
+
+networks:
+  zinc_net:
+    driver: bridge
